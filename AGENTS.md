@@ -1,9 +1,5 @@
-# flosDevBox — Home Repo
-
-One home repo for all my projects: shared agent steering, shared shells,
-and pointers to the other repos. Run your agent from this repo; open or
-clone a repo via its pointer before working in it, and read that repo's
-`AGENTS.md` first (it points back here for the shared rules).
+**The structure of the Home Repo (layout, repos, skills) is documented in
+`INDEX.md` — read it first.**
 
 - Communicate in the language a repo states in its AGENTS.md (English by
   default). Code comments and documentation in English.
@@ -17,6 +13,8 @@ clone a repo via its pointer before working in it, and read that repo's
 
 ## Shared agent rules
 
+- Do not start analysis or implementation without explicit user instructions;
+  drafting implementation plans is allowed without.
 - If a requirement is incomplete or a fact is missing, ask the user before
   implementing.
 - Decompose every task into subtasks before implementing.
@@ -48,49 +46,3 @@ clone a repo via its pointer before working in it, and read that repo's
   substantially different approach. Stop and ask if 3+ tool calls made no
   progress on the same subproblem. Close any terminal you opened before
   opening a new one.
-
-## Skills
-
-Shared agent skills live in this vault's skills directory
-(`/Data/ai/flosDevBox/skills`), one folder per skill
-(`<…>/<skill>/SKILL.md`). Layout:
-
-- `skills/personal/` — my own skills. This is a clone of
-  `git@github.com:OriginalJohann/flosSkills.git`; that repo is the
-  source of truth (the vault gitignores `skills/*`). Commit and push
-  there, not in the vault.
-- `skills/<creator>/` — skills vendored from another creator, in a
-directory named after the creator, with provenance recorded under
-"Sources" below.
-
-Every folder that should be loaded by pi must be listed in
-`~/.pi/agent/settings.json` → `skills` (directories are scanned
-recursively); invoke skills as `/skill:<name>`.
-
-- To update a vendored skill: shallow-clone its source to a temp dir,
-  copy the skill folder(s) over into `skills/<creator>/`, review the
-diff, commit and push (vault), then bump the recorded commit.
-- To add a new creator: `mkdir skills/<creator>`, copy in the skill
-  folders, add one line under "Sources", add the directory to pi's
-  `skills` setting, commit and push (vault).
-
-### Sources
-
-- `skills/mattpocock/` (engineering, productivity, misc) — from
-  https://github.com/mattpocock/skills (vendored from commit
-  `b2fb441`).
-
-## Other Repos
-
-- pi-powercosts (pi extension: live CPU/GPU power & cost meter):
-  /Data/ai/flosDevBox/workspaces/pi-powercosts. Read its AGENTS.md first.
-- pi-web-terminal (mirror pi sessions to your phone via tmux):
-  /Data/ai/flosDevBox/workspaces/pi-web-terminal. Read its AGENTS.md first.
-- corsair-hs80max-linux (GNOME extension + service for Corsair HS80 Max):
-  /Data/ai/flosDevBox/workspaces/corsair-hs80max-linux. Read its AGENTS.md first.
-- cavemen (ice-age tribe survival simulation, Pygame):
-  /Data/ai/flosDevBox/workspaces/cavemen. Read its AGENTS.md first.
-- fultimator_plugin (Fultimator Obsidian plugin):
-  /Data/ai/fultimator_plugin. Read its AGENTS.md first.
-- fultimator-fork (upstream fork that fultimator_plugin builds on):
-  /Data/ai/fultimator_plugin/fultimator-fork.
