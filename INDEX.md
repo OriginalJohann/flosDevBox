@@ -16,15 +16,15 @@ Repo; open/clone a repo via its pointer, then read that repo's `AGENTS.md` first
 
 ## Repos
 
-| Repo | What | Path | Repo URL |
-|---|---|---|---|
-| flosDevBox | this Home Repo | `/Data/ai/flosDevBox` | https://github.com/OriginalJohann/flosDevBox |
-| pi-powercosts | pi extension: live CPU/GPU power & cost meter | `/Data/ai/flosDevBox/workspaces/pi-powercosts` | https://github.com/OriginalJohann/pi-powercosts |
-| pi-web-terminal | mirror pi sessions to your phone via tmux | `/Data/ai/flosDevBox/workspaces/pi-web-terminal` | https://github.com/OriginalJohann/pi-web-terminal |
-| corsair-hs80max-linux | GNOME extension + service for Corsair HS80 Max | `/Data/ai/flosDevBox/workspaces/corsair-hs80max-linux` | https://github.com/OriginalJohann/corsair-hs80max-linux |
-| cavemen | ice-age tribe survival simulation, Pygame | `/Data/ai/flosDevBox/workspaces/cavemen` | https://github.com/OriginalJohann/cavemen-sim |
-| fultimator_plugin | Fultimator Obsidian plugin | `/Data/ai/fultimator_plugin` | https://github.com/OriginalJohann/fultimatorPluginObsidian |
-| fultimator-fork | upstream fork that fultimator_plugin builds on | `/Data/ai/fultimator_plugin/fultimator-fork` | https://github.com/OriginalJohann/fultimatorPluginObsidian |
+| Repo                  | What                                           | Path                                                               | Repo URL                                                   |
+| --------------------- | ---------------------------------------------- | ------------------------------------------------------------------ | ---------------------------------------------------------- |
+| flosDevBox            | this Home Repo                                 | `/Data/ai/flosDevBox`                                              | https://github.com/OriginalJohann/flosDevBox               |
+| pi-powercosts         | pi extension: live CPU/GPU power & cost meter  | `/Data/ai/flosDevBox/workspaces/pi-powercosts`                     | https://github.com/OriginalJohann/pi-powercosts            |
+| pi-web-terminal       | mirror pi sessions to your phone via tmux      | `/Data/ai/flosDevBox/workspaces/pi-web-terminal`                   | https://github.com/OriginalJohann/pi-web-terminal          |
+| corsair-hs80max-linux | GNOME extension + service for Corsair HS80 Max | `/Data/ai/flosDevBox/workspaces/corsair-hs80max-linux`             | https://github.com/OriginalJohann/corsair-hs80max-linux    |
+| cavemen               | ice-age tribe survival simulation, Pygame      | `/Data/ai/flosDevBox/workspaces/cavemen`                           | https://github.com/OriginalJohann/cavemen-sim              |
+| fultimator_plugin     | Fultimator Obsidian plugin                     | `/Data/ai/flosDevBox/workspaces/fultimator_plugin`                 | https://github.com/OriginalJohann/fultimatorPluginObsidian |
+
 
 Clone any missing repo at its path from its repo URL.
 
