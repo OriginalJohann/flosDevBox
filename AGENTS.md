@@ -18,4 +18,3 @@
 - Write files in small parts; chunk large files, storing intermediate summaries in `scratchpad/`.
 - Ask for confirmation before committing; commit with a precise, descriptive message.
 - If the same test fails twice with the same root cause: stop and explain the blocker. Stop and ask after 3+ tool calls with no progress on one subproblem; report unexpected tool errors first.
-- Close any terminal you opened before opening a new one.
