@@ -17,8 +17,6 @@ clone a repo via its pointer before working in it, and read that repo's
 
 ## Shared agent rules
 
-- Do not start analysis or implementation without explicit user instructions;
-  drafting implementation plans is allowed without.
 - If a requirement is incomplete or a fact is missing, ask the user before
   implementing.
 - Decompose every task into subtasks before implementing.
@@ -43,8 +41,6 @@ clone a repo via its pointer before working in it, and read that repo's
   never raw stack traces.
 - Write files in small parts to stay within context limits; process large
   files in chunks and store intermediate summaries in `scratchpad/`.
-- At ~80% context usage: write a compact status (progress, decisions, next
-  steps) into the active plan file, then compact the conversation.
 - Ask for confirmation before committing; commit with a precise,
   descriptive message.
 - Stop and explain the blocker if the exact same test fails twice with the
@@ -55,12 +51,34 @@ clone a repo via its pointer before working in it, and read that repo's
 
 ## Skills
 
-Shared agent skills (mattpocock/skills) live in their own repo:
-/Data/ai/skills — engineering, productivity and misc categories are
-registered with pi (`~/.pi/agent/settings.json` → `skills`); invoke them as
-`/skill:<name>` (e.g. `/skill:grilling`). Run `/skill:setup-matt-pocock-skills`
-once per target repo to configure its issue tracker and docs layout.
-To update: `cd /Data/ai/skills && git pull`.
+Shared agent skills live in this vault's skills directory
+(`/Data/ai/flosDevBox/skills`), one folder per skill
+(`<…>/<skill>/SKILL.md`). Layout:
+
+- `skills/personal/` — my own skills. This is a clone of
+  `git@github.com:OriginalJohann/flosSkills.git`; that repo is the
+  source of truth (the vault gitignores `skills/*`). Commit and push
+  there, not in the vault.
+- `skills/<creator>/` — skills vendored from another creator, in a
+directory named after the creator, with provenance recorded under
+"Sources" below.
+
+Every folder that should be loaded by pi must be listed in
+`~/.pi/agent/settings.json` → `skills` (directories are scanned
+recursively); invoke skills as `/skill:<name>`.
+
+- To update a vendored skill: shallow-clone its source to a temp dir,
+  copy the skill folder(s) over into `skills/<creator>/`, review the
+diff, commit and push (vault), then bump the recorded commit.
+- To add a new creator: `mkdir skills/<creator>`, copy in the skill
+  folders, add one line under "Sources", add the directory to pi's
+  `skills` setting, commit and push (vault).
+
+### Sources
+
+- `skills/mattpocock/` (engineering, productivity, misc) — from
+  https://github.com/mattpocock/skills (vendored from commit
+  `b2fb441`).
 
 ## Other Repos
 
