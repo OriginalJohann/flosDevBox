@@ -1,5 +1,3 @@
-# INDEX — flosDevBox Home Repo
-
 Main map of this repo. Read this first to understand the Home Repo's
 structure; `AGENTS.md` holds the agent rules and points here.
 
