@@ -53,6 +53,15 @@ clone a repo via its pointer before working in it, and read that repo's
   progress on the same subproblem. Close any terminal you opened before
   opening a new one.
 
+## Skills
+
+Shared agent skills (mattpocock/skills) live in their own repo:
+/Data/ai/skills — engineering, productivity and misc categories are
+registered with pi (`~/.pi/agent/settings.json` → `skills`); invoke them as
+`/skill:<name>` (e.g. `/skill:grilling`). Run `/skill:setup-matt-pocock-skills`
+once per target repo to configure its issue tracker and docs layout.
+To update: `cd /Data/ai/skills && git pull`.
+
 ## Other Repos
 
 - pi-powercosts (pi extension: live CPU/GPU power & cost meter):
