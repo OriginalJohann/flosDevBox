@@ -1,3 +1,8 @@
+---
+type: note
+updated: 2026-12-08
+---
+
 **This:** Repo map; read first (agent rules: `AGENTS.md`). Run the agent from this Home
 Repo; open/clone a repo via its pointer, then read that repo's `AGENTS.md` first.
 

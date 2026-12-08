@@ -1,9 +1,23 @@
+---
+type: note
+updated: 2026-12-08
+---
+
 # Frontmatter convention
 
-Minimal frontmatter template for **all** markdown files in this vault.
+Minimal frontmatter template for markdown files in this vault.
 Every key must earn its token cost — no human-nice extras.
 
-## Template (all notes)
+## Never add frontmatter to
+
+Files agents read on a regular basis stay frontmatter-free — the token
+cost is paid every session, not once:
+
+- `AGENTS.md` / any `INSTRUCTIONS*` file
+- `STRUCTURE.md`
+- `SKILL.md` (their schema already carries `name`/`description`)
+
+## Template (all other notes)
 
 ```yaml
 ---
@@ -40,9 +54,6 @@ uses or is about. They are the quick-orientation layer for a human.
 
 | Tag          | Meaning                                       |
 | ------------ | --------------------------------------------- |
-| `nix`        | Nix language / derivations                    |
-| `nixos`      | NixOS configuration, modules, options         |
-| `nixpkgs`    | nixpkgs packages/overlays                     |
 | `python`     | Python code                                   |
 | `typescript` | TypeScript/JS code                            |
 | `gnome`      | GNOME / extensions                            |

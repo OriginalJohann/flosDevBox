@@ -1,3 +1,9 @@
+---
+type: note
+updated: 2026-12-08
+tags: [agent, obsidian]
+---
+
 # flosDevBox — Home Repo
 
 A **Home Repo** is one git repository that centralizes everything an AI
