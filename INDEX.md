@@ -23,7 +23,7 @@ Repo; open/clone a repo via its pointer, then read that repo's `AGENTS.md` first
 | pi-web-terminal       | mirror pi sessions to your phone via tmux      | `/Data/ai/flosDevBox/workspaces/pi-web-terminal`                   | https://github.com/OriginalJohann/pi-web-terminal          |
 | corsair-hs80max-linux | GNOME extension + service for Corsair HS80 Max | `/Data/ai/flosDevBox/workspaces/corsair-hs80max-linux`             | https://github.com/OriginalJohann/corsair-hs80max-linux    |
 | cavemen               | ice-age tribe survival simulation, Pygame      | `/Data/ai/flosDevBox/workspaces/cavemen`                           | https://github.com/OriginalJohann/cavemen-sim              |
-| fultimator_plugin     | Fultimator Obsidian plugin                     | `/Data/ai/flosDevBox/workspaces/fultimator_plugin`                 | https://github.com/OriginalJohann/fultimatorPluginObsidian |
+| fultimator_plugin     | Fultimator Obsidian plugin                     | `/Data/ai/flosDevBox/workspaces/fultimator_plugin` (dev: `plugin/`, test vault: `flosFabUBox-Test/`, reference: `fultimator-fork/`) | https://github.com/OriginalJohann/fultimatorPluginObsidian |
 
 
 Clone any missing repo at its path from its repo URL.
