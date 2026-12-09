@@ -1,0 +1,85 @@
+#!/usr/bin/env bash
+# pre-commit — shared pre-commit hook (master copy, flosDevBox/tools/).
+#
+# Each repo opts in by copying this file to .git/hooks/pre-commit
+# (see tools/README.md in the Home Repo). Run from any repo root;
+# checks apply to STAGED files only.
+#
+# Checks:
+#   1. mode drift  — a file staged as 755 without a `#!` shebang on line 1
+#                    is restaged as 644. Catches agent editor tooling that
+#                    writes files at 755 (spurious `old mode/new mode`
+#                    hunks in commits).
+#   2. JSON       — every staged *.json must parse (node, else python3;
+#                    skipped when neither is available).
+#   3. JS syntax — every staged *.js must pass `node --check`
+#                    (skipped silently when node is not on PATH).
+#
+# Failures print a friendly message naming the offending file(s) and
+# refuse the commit (exit 1) — no stack traces.
+
+set -u
+
+fail=0
+fixed=()
+bad_json=()
+bad_js=()
+
+NODE=""
+command -v node >/dev/null 2>&1 && NODE=$(command -v node)
+PYTHON3=""
+command -v python3 >/dev/null 2>&1 && PYTHON3=$(command -v python3)
+
+json_ok() {
+    if [ -n "$NODE" ]; then
+        "$NODE" -e 'JSON.parse(require("fs").readFileSync(process.argv[1], "utf8"))' "$1" >/dev/null 2>&1
+    elif [ -n "$PYTHON3" ]; then
+        "$PYTHON3" -m json.tool "$1" >/dev/null 2>&1
+    else
+        return 0
+    fi
+}
+
+# Staged files, NUL-delimited (safe with spaces in names).
+while IFS= read -r -d '' f; do
+    [ -f "$f" ] || continue
+
+    # 1. mode drift: staged 755 without shebang -> restage 644
+    mode=$(git ls-files --stage -- "$f" | awk '{print $1}')
+    if [ "$mode" = "100755" ] && ! head -n 1 -- "$f" | grep -q '^#!'; then
+        chmod 644 -- "$f"
+        git add -- "$f"
+        fixed+=("$f")
+    fi
+
+    # 2. JSON validity
+    case "$f" in
+        *.json) json_ok "$f" || bad_json+=("$f") ;;
+    esac
+
+    # 3. JS syntax (node --check)
+    case "$f" in
+        *.js) [ -n "$NODE" ] && { "$NODE" --check "$f" >/dev/null 2>&1 || bad_js+=("$f"); } ;;
+    esac
+done < <(git diff --cached --name-only --diff-filter=ACMR -z)
+
+report() {  # report <message> <array-name>
+    local -n arr=$2
+    [ "${#arr[@]}" -eq 0 ] && return 0
+    echo "$1"
+    for f in "${arr[@]}"; do echo "  - $f"; done
+    fail=1
+}
+
+if [ "${#fixed[@]}" -gt 0 ]; then
+    echo "pre-commit: normalized file mode 755 -> 644 (no shebang), re-staged:"
+    for f in "${fixed[@]}"; do echo "  - $f"; done
+fi
+report "pre-commit: invalid JSON in staged file(s):" bad_json
+report "pre-commit: JS syntax error in staged file(s) (node --check):" bad_js
+
+if [ "$fail" -eq 1 ]; then
+    echo "Commit refused — fix the files above (override with 'git commit --no-verify')."
+    exit 1
+fi
+exit 0
