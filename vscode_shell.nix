@@ -14,6 +14,7 @@ pkgs.mkShell {
     python3Packages.virtualenv
     python3Packages.pymysql
     git
+    gh
     bash
     nodejs_latest
     tmux
@@ -21,6 +22,15 @@ pkgs.mkShell {
 
   shellHook = ''
     echo "Entwicklungsumgebung geladen!"
+    
+    # Load local (gitignored) env file, e.g. GH_TOKEN; see .env.example.
+    # 'set -a' exports every variable so the editor and its terminals
+    # inherit it.
+    if [ -f .env ]; then
+      set -a
+      . ./.env
+      set +a
+    fi
     
     # Setzt den Pfad zur libstdc++ aus den Build-Inputs für die Shell-Sitzung
     export LD_LIBRARY_PATH="${pkgs.stdenv.cc.cc.lib}/lib:$LD_LIBRARY_PATH"

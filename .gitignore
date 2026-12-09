@@ -1,4 +1,5 @@
 workspaces/*
 skills/*
+.env
 .obsidian/
 NOTES.md

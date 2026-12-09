@@ -55,6 +55,7 @@ let
     python3Packages.virtualenv
     python3Packages.pymysql
     git
+    gh
     bash
     nodejs_latest
     tmux
@@ -68,6 +69,15 @@ pkgs.mkShell {
 
       shellHook = ''
     echo "Entwicklungsumgebung geladen!"
+
+    # Load local (gitignored) env file, e.g. GH_TOKEN; see .env.example.
+    # 'set -a' exports every variable so child processes like gh see it.
+    if [ -f .env ]; then
+      set -a
+      . ./.env
+      set +a
+    fi
+
     pi
   '';
 }
