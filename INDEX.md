@@ -11,8 +11,8 @@ Repo; open/clone a repo via its pointer, then read that repo's `AGENTS.md` first
 - `workspaces/` — clones of the repos below (gitignored)
 - `skills/` — agent skills (gitignored, see "Skills")
 - `wiki/`, `tools/` — shared notes and tooling
-- `pi_shell.nix`, `vscode_shell.nix` — shared Nix dev shells (master copies;
-  update them here, repos copy from here)
+- `pi_shell.nix`, `vscode_shell.nix` — shared Nix dev shells; start them
+  from this Hub (workspaces keep no own copies)
 
 ## Repos
 
@@ -24,6 +24,7 @@ Repo; open/clone a repo via its pointer, then read that repo's `AGENTS.md` first
 | corsair-hs80max-linux | GNOME extension + service for Corsair HS80 Max | `/Data/ai/flosDevBox/workspaces/corsair-hs80max-linux`             | https://github.com/OriginalJohann/corsair-hs80max-linux    |
 | cavemen               | ice-age tribe survival simulation, Pygame      | `/Data/ai/flosDevBox/workspaces/cavemen`                           | https://github.com/OriginalJohann/cavemen-sim              |
 | fultimator_plugin     | Fultimator Obsidian plugin                     | `/Data/ai/flosDevBox/workspaces/fultimator_plugin` (dev: `plugin/`, test vault: `flosFabUBox-Test/`, reference: `fultimator-fork/`) | https://github.com/OriginalJohann/fultimatorPluginObsidian |
+| plant-foster          | plant foster business app (PHP + MySQL on Docker/Apache): customers, orders, tour planning | `/Data/ai/flosDevBox/workspaces/plant-foster` | https://github.com/OriginalJohann/Pflanzenpension |
 
 
 Clone any missing repo at its path from its repo URL.

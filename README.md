@@ -42,8 +42,8 @@ are documented in `INDEX.md`. Agent rules are in `AGENTS.md`.
 - Token budget: `AGENTS.md` and `INDEX.md` stay minimal because they are
   loaded into every agent session; anything detailed goes into `README.md`
   or `wiki/` and is read on demand.
-- Shared shells (`pi_shell.nix`, `vscode_shell.nix`) live here; repos
-  take their copies from here and stay free of duplicates.
+- Shared shells (`pi_shell.nix`, `vscode_shell.nix`) live here; agents
+  start them from the Hub — repos keep no copies.
 - Each child repo keeps its own `README.md`, `INSTRUCTIONS.md`
   (kickoff brief), `STRUCTURE.md` (architecture, kept current) and
   `plans/` — that material is repo-specific and does not belong in this
