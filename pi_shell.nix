@@ -38,8 +38,9 @@ let
     mesa
     libgbm
     # cairo + pango (pulls in harfbuzz, freetype, fontconfig)
+    # pango.out: runtime .so libs; plain 'pango' is the bin output (no libs!)
     cairo
-    pango
+    pango.out
     # cups / dbus / expat / alsa / udev
     cups.lib
     dbus.lib

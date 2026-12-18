@@ -3,3 +3,6 @@ skills/*
 .env
 .obsidian/
 NOTES.md
+
+# playwright session artifacts
+.playwright-cli/
